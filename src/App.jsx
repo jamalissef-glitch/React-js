@@ -1,12 +1,12 @@
+import ToggleButton  from './ToggleButton';
 
-import UserCard from './UserCard';
 
 function App() {
 
     return (
-      <div>
-        <Header />
-      </div>
+      <>
+        <ToggleButton />
+     </>
     )
   }
 
