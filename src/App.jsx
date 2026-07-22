@@ -1,4 +1,4 @@
-import ShoppingCart from './ShoppingCart';
+import GreetingTitle from './Greeting';
 
 
 
@@ -6,7 +6,7 @@ function App() {
 
     return (
       <>
-        <ShoppingCart />
+        <GreetingTitle />
      </>
     )
   }
