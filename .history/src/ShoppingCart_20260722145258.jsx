@@ -1,0 +1,67 @@
+
+import { useState } from "react";
+
+// initial state with an epmty arrays for product 
+const ShoppingCart = () => {
+  const [products, setProducts] = useState([]);
+  const [productName, setProductName] = useState('')
+  const [productPrice, setProductPrice] = useState('')
+
+  //  funtion adding a new arrays 
+
+
+  const handleAddProduct = () => {
+    if (productName.trim() !== '' && productPrice.trim() !== '') {
+      const newProduct = {
+        id: Date.now(),
+        name: productName.trim(),
+        price: parseFloat(productPrice),
+        quantity: 1,
+      };
+   
+      //  update states imutible by creatinf quantitiy 
+      setProducts([...products, newProduct]);
+      setProductName('')
+      setProductPrice('')
+
+    }
+
+  }
+
+  //  function to handle increasing quantity 
+
+  const increaseQauntity = (id) => {
+    const updateProducts = products.map((product) =>
+      product.id === id
+        ? { ...product, qauntity: product.quantity + 1 }
+        : product
+    )
+  }
+  setProducts(updateProducts);
+};
+
+
+// function to handle decreasing quantity
+
+const decreaseQauntity = (id) => {
+  const updateProducts = products.map((product) =>
+    product.id === id && product.quantity > 1
+      ? { ...product, qauntity: product.qauntity - 1 }
+      :product
+  )
+  setProducts(updateProducts);
+}
+
+// function removing product
+
+const removeProduct = (id) => {
+  const updateProducts = products.filter((product) => product.id !== id)
+  setProducts(updateProducts)
+}
+
+// calculating products
+
+const totalPrice = products.reduce(
+  (total, product) => total + product.price * product.qauntity, 0
+  )
+export default ShoppingCart;
