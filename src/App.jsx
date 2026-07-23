@@ -1,4 +1,4 @@
-import MouseTracker from './MouseTracker';
+import Countdown from './Countdown';
 
 
 
@@ -6,7 +6,7 @@ function App() {
 
     return (
       <>
-        <MouseTracker />
+        <Countdown />
      </>
     )
   }
