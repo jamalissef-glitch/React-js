@@ -1,4 +1,4 @@
-import GreetingTitle from './Greeting';
+import MouseTracker from './MouseTracker';
 
 
 
@@ -6,7 +6,7 @@ function App() {
 
     return (
       <>
-        <GreetingTitle />
+        <MouseTracker />
      </>
     )
   }
