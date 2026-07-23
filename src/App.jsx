@@ -1,14 +1,11 @@
-import Countdown from './Countdown';
-
-
+import GitHubUserSearch from "./GitHubUserSearch";
 
 function App() {
-
-    return (
-      <>
-        <Countdown />
-     </>
-    )
-  }
+  return (
+    <>
+      <GitHubUserSearch />
+    </>
+  );
+}
 
 export default App;
