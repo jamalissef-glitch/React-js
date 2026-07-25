@@ -1,11 +1,16 @@
-import GitHubUserSearch from "./GitHubUserSearch";
+import UserList from "./UserList";
 
-function App() {
+const App = () => {
+  const users = [
+    { id: 1, name: "MOHAMED", email: "moha@gmail.com" },
+    { id: 2, name: "abdu", email: "abdow@gmail.com" },
+  ];
+
   return (
-    <>
-      <GitHubUserSearch />
-    </>
+    <div>
+      <UserList users={users} />
+    </div>
   );
-}
+};
 
 export default App;
