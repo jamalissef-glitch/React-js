@@ -1,9 +1,10 @@
-import Counter from "./Counter";
+import React from "react";
+import TroubleCounter from "./TroubleCounterReducer";
 
 const App = () => {
   return (
     <div>
-      <Counter />
+      <TroubleCounter />
     </div>
   );
 };
