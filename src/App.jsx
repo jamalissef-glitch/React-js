@@ -1,9 +1,9 @@
-import LogginForm from "./LogginForm";
+import Counter from "./Counter";
 
 const App = () => {
   return (
     <div>
-      <LogginForm />
+      <Counter />
     </div>
   );
 };
