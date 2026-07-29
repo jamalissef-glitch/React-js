@@ -1,6 +1,6 @@
 import React, { useReducer } from "react";
 
-export const initialState = {
+export const intialState = {
   counterA: 0,
   counterB: 0,
   counterC: 0,
@@ -30,14 +30,14 @@ export function troubleCounterReducer(state, action) {
         counterC: state.counterC > 0 ? state.counterC - 1 : 0,
       };
     case "RESET_ALL":
-      return initialState;
+      return intialState;
     default:
       return state;
   }
 }
 
 const TroubleCounter = () => {
-  const [state, dispatch] = useReducer(troubleCounterReducer, initialState);
+  const [state, dispatch] = useReducer(troubleCounterReducer, intialState);
 
   return (
     <div>

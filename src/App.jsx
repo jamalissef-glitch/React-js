@@ -1,10 +1,10 @@
 import React from "react";
-import TroubleCounter from "./TroubleCounterReducer";
+import MultiStepForm from "./MultiStepForm";
 
 const App = () => {
   return (
     <div>
-      <TroubleCounter />
+      <MultiStepForm />
     </div>
   );
 };
