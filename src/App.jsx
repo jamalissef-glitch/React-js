@@ -1,10 +1,10 @@
 import React from "react";
-import ContactForm from "./ContactForm";
+import ContactApp from "./ContactApp";
 
 function App() {
   return (
     <div>
-      <ContactForm />
+      <ContactApp />
     </div>
   );
 }

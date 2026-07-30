@@ -1,73 +1,96 @@
-import React from "react";
-import useForm from "./UseForm";
+import { useState, useEffect } from "react";
 
-const ContactForm = () => {
-  const { values, handleChange } = useForm({
+const ContactForm = ({ dispatch, editingContact, setEditingContact }) => {
+  const [contact, setContact] = useState({
+    id: null,
     name: "",
     email: "",
     phone: "",
-    message: "",
   });
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    console.log("Form submitted:", values);
+  const [isEditing, setIsEditing] = useState(false);
+
+  useEffect(() => {
+    if (editingContact) {
+      setContact(editingContact);
+      setIsEditing(true);
+    } else {
+      setContact({ id: null, name: "", email: "", phone: "" });
+      setIsEditing(false);
+    }
+  }, [editingContact]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setContact({ ...contact, [name]: value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (contact.name && contact.email && contact.phone) {
+      if (isEditing) {
+        dispatch({ type: "edit", payload: contact });
+        setEditingContact(null);
+      } else {
+        dispatch({
+          type: "add",
+          payload: { ...contact, id: Date.now(), favorite: false },
+        });
+      }
+      setContact({ id: null, name: "", email: "", phone: "" });
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setContact({ id: null, name: "", email: "", phone: "" });
+    setEditingContact(null);
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} style={{ marginBottom: "20px" }}>
+      <h3>{isEditing ? "Edit Contact" : "Add New Contact"}</h3>
       <div>
         <label>
-          Name
+          Name:
           <input
             type="text"
             name="name"
-            value={values.name}
+            value={contact.name}
             onChange={handleChange}
             required
           />
         </label>
       </div>
-
       <div>
         <label>
-          Email
+          Email:
           <input
             type="email"
             name="email"
-            value={values.email}
+            value={contact.email}
             onChange={handleChange}
             required
           />
         </label>
       </div>
-
       <div>
         <label>
-          Phone
+          Phone:
           <input
             type="tel"
             name="phone"
-            value={values.phone}
+            value={contact.phone}
             onChange={handleChange}
             required
           />
         </label>
       </div>
-
-      <div>
-        <label>
-          Message
-          <textarea
-            name="message"
-            value={values.message}
-            onChange={handleChange}
-            required
-          />
-        </label>
-      </div>
-
-      <button type="submit">Submit</button>
+      <button type="submit">{isEditing ? "Update" : "Add"}</button>
+      {isEditing && (
+        <button type="button" onClick={handleCancelEdit}>
+          Cancel
+        </button>
+      )}
     </form>
   );
 };
