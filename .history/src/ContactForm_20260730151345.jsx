@@ -1,0 +1,73 @@
+import useForm from "./UseForm";
+
+const ContactForm = () => {
+  const { values, handleChange } = useForm({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+
+  const handleSumbmit = (event) => {
+    event.preventDefualt();
+  };
+
+  return (
+    <form onSubmit={handleSumbmit}>
+      <div>
+        <label>
+          Name
+          <input
+            type="text"
+            name="name"
+            value={values.name}
+            onChange={handleChange}
+            required
+          />
+        </label>
+      </div>
+
+      <div>
+        <label>
+          Email
+          <input
+            type="email"
+            name="email"
+            value={values.email}
+            onChange={handleChange}
+            required
+          />
+        </label>
+      </div>
+
+      <div>
+        <label>
+          Phone
+          <input
+            type="number"
+            name="number"
+            value={values.phone}
+            onChange={handleChange}
+            required
+          />
+        </label>
+      </div>
+
+      <div>
+        <label>
+          Message
+          <textarea
+            type="message"
+            name="name"
+            value={values.message}
+            onChange={handleChange}
+            required
+          />
+        </label>
+      </div>
+      <button type={"submit"}>Submit</button>
+    </form>
+  );
+};
+
+export default ContactForm;
