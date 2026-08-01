@@ -1,0 +1,63 @@
+import React, { useState } from "react";
+
+function App() {
+  const [todos, setTodos] = useState([]);
+  const [inputValue, setInputValue] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!inputValue.trim()) return;
+    setTodos([
+      ...todos,
+      { id: Date.now(), text: inputValue, completed: false },
+    ]);
+    setInputValue("");
+  };
+  const deleteTodo = (id) => {
+    setTodos(todos.filter(todos.id !== id));
+  };
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-100 to-blue-100 py-8 px-4">
+      <div className="max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+        <div>
+          <h1>My Todo List</h1>
+          <form onSubmit={handleSubmit}>
+            <div>
+              <input
+                type="text"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder="Add new todo....."
+              />
+              <button
+                type="submit"
+                className="px-6 py-2 bg-yellow-600 text-white font-semibold rounded-lg hover:bg-yellow-800 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2 transition-colors"
+              >
+                Add
+              </button>
+            </div>
+          </form>
+
+          <div>
+            {todos.map((todo) => (
+              <div
+                key={todos.id}
+                className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors group"
+              >
+                <input
+                  type="text"
+                  checked={todos.completed}
+                  onChange={() => toggleTodo(todos.id)}
+                />
+                <span>{todo.text}</span>
+                <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default App;
