@@ -1,0 +1,73 @@
+import { useState } from "react";
+
+function StudentDashboard() {
+  const [activeTab, setActiveTab] = useState("overview");
+
+  const courses = [
+    {
+      id: 1,
+      name: "React Fundementals",
+      progress: 75,
+      instructor: "Mohamed Abdi",
+      nextLesson: "components & props",
+      color: "blue",
+    },
+    {
+      id: 2,
+      name: "Advanced JavaScript",
+      progress: 55,
+      instructor: "Salma Abdi",
+      nextLesson: "Async/Await",
+      color: "yellow",
+    },
+    {
+      id: 3,
+      name: "UI/UX Design",
+      progress: 87,
+      instructor: "Ahlam Jamal",
+      nextLesson: "color Theory",
+      color: "Green",
+    },
+  ];
+
+  const assignment = [
+    {
+      id: 1,
+      title: "Build a Todo App",
+      course: "React Fundementals",
+      dueDate: "2026-02-08",
+      status: "pending",
+    },
+    {
+      id: 2,
+      title: "API integration",
+      course: "Advanced JavaScript",
+      dueDate: "2026-17-08",
+      status: "progress",
+    },
+    {
+      id: 2,
+      title: "Design System",
+      course: "UX/UX Design",
+      dueDate: "2026-01-08",
+      status: "completed",
+    },
+  ];
+
+  const announcement = [
+    {
+      id: 1,
+      title: "New Course Available ",
+      message: "Check ou our new TypaScript course!",
+      time: "2 hours ago",
+    },
+    {
+      id: 2,
+      title: "Maintainance Notice ",
+      message: "PlatForm  updates scheduled for tonight",
+      time: "6 hours ago",
+    },
+  ];
+}
+
+export default StudentDashboard;

@@ -1,0 +1,131 @@
+import { useState } from "react";
+
+function StudentDashboard() {
+  const [activeTab, setActiveTab] = useState("overview");
+
+  const courses = [
+    {
+      id: 1,
+      name: "React Fundementals",
+      progress: 75,
+      instructor: "Mohamed Abdi",
+      nextLesson: "components & props",
+      color: "blue",
+    },
+    {
+      id: 2,
+      name: "Advanced JavaScript",
+      progress: 55,
+      instructor: "Salma Abdi",
+      nextLesson: "Async/Await",
+      color: "yellow",
+    },
+    {
+      id: 3,
+      name: "UI/UX Design",
+      progress: 87,
+      instructor: "Ahlam Jamal",
+      nextLesson: "color Theory",
+      color: "Green",
+    },
+  ];
+
+  const assignment = [
+    {
+      id: 1,
+      title: "Build a Todo App",
+      course: "React Fundementals",
+      dueDate: "2026-02-08",
+      status: "pending",
+    },
+    {
+      id: 2,
+      title: "API integration",
+      course: "Advanced JavaScript",
+      dueDate: "2026-17-08",
+      status: "progress",
+    },
+    {
+      id: 2,
+      title: "Design System",
+      course: "UX/UX Design",
+      dueDate: "2026-01-08",
+      status: "completed",
+    },
+  ];
+
+  const announcement = [
+    {
+      id: 1,
+      title: "New Course Available ",
+      message: "Check ou our new TypaScript course!",
+      time: "2 hours ago",
+    },
+    {
+      id: 2,
+      title: "Maintainance Notice ",
+      message: "PlatForm  updates scheduled for tonight",
+      time: "6 hours ago",
+    },
+  ];
+
+  const status = [
+    { label: "Avarage Grade", value: "88%", icon: "📊" },
+    { label: "Courses", value: "3", icon: "📚" },
+    { label: "Study Hours", value: "4hr", icon: "⏰" },
+    { label: "Assignments", value: "12", icon: "✍️" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-8 px-4">
+      <div className="max-w-7xl max-auto">
+        {/* {Header Section} */}
+        <div className="bg-white rounded-2xl shadow-sm p-6 mb-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-800">
+                Welcome Back, Student!
+              </h1>
+              <p className="text-gray-500">
+                Here's what is happening with your courses today
+              </p>
+            </div>
+            <div className="flex items-center space-x-4">
+              <div className="relative">
+                <span
+                  className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-yellow-400"
+                  ring-white
+                ></span>
+                <button className="p-2 text-gray-400 hover:text-gray-500">
+                  🔔
+                </button>
+              </div>
+              <div className="h-10 w-10 rounded-full bg-gradient-to-r from-purple-400 to-pink-500 flex items-center justify-center text-white font-semibold">
+                J
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* { stats Grid }  */}
+        <div className="gird grid-cols-1 md:grid-clos-4 gap-6 mb-6">
+          {status.map((stat, index) => (
+            <div key={index} className="bg-white rounded-xl shadow-sm p6">
+              <div className="flex items-center">
+                <div className="text-2xl mr-4">{stat.icon}</div>
+                <div>
+                  <div>
+                    <div>{stat.label}</div>
+
+                    <div>{stat.value}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default StudentDashboard;
