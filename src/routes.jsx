@@ -1,12 +1,28 @@
 import React from "react";
-import { createBrowserRouter, Navigate } from "react-router-dom";
+import { createBrowserRouter, useOutletContext } from "react-router-dom";
 import App from "./App";
 import Home from "./pages/Home";
-import RecipeList from "./pages/RecipeList";
-import RecipeDetail from "./pages/RecipeDetail";
-import CategoriesLayout from "./pages/CategoriesLayout";
-import CategoryRecipes from "./pages/CategoryRecipes";
+import PostDetail from "./pages/PostDetail";
+import CreatePost from "./pages/CreatePost";
+import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+// Wrapper components to pass App state via useOutletContext
+const HomeWrapper = () => {
+  const { posts } = useOutletContext();
+  return <Home posts={posts} />;
+};
+
+const PostDetailWrapper = () => {
+  const { posts } = useOutletContext();
+  return <PostDetail posts={posts} />;
+};
+
+const CreatePostWrapper = () => {
+  const { handleAddPost } = useOutletContext();
+  return <CreatePost onAddPost={handleAddPost} />;
+};
 
 export const router = createBrowserRouter([
   {
@@ -14,18 +30,17 @@ export const router = createBrowserRouter([
     element: <App />,
     errorElement: <NotFound />,
     children: [
-      { index: true, element: <Home /> },
-      { path: "recipes", element: <RecipeList /> },
-      { path: "recipes/:id", element: <RecipeDetail /> },
+      { index: true, element: <HomeWrapper /> },
+      { path: "posts/:postId", element: <PostDetailWrapper /> },
       {
-        path: "categories",
-        element: <CategoriesLayout />,
-        children: [
-          // Redirect /categories to the first category by default
-          { index: true, element: <Navigate to="italian" replace /> },
-          { path: ":categoryId", element: <CategoryRecipes /> },
-        ],
+        path: "create",
+        element: (
+          <ProtectedRoute>
+            <CreatePostWrapper />
+          </ProtectedRoute>
+        ),
       },
+      { path: "login", element: <Login /> },
       { path: "*", element: <NotFound /> },
     ],
   },

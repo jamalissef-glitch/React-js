@@ -1,31 +1,48 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const Navbar = () => {
-  const navLinkStyle = ({ isActive }) =>
-    `font-medium transition duration-200 ${
-      isActive
-        ? "text-orange-600 border-b-2 border-orange-600"
-        : "text-gray-600 hover:text-orange-600"
+  const { isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
+  const linkStyle = ({ isActive }) =>
+    `font-medium transition ${
+      isActive ? "text-blue-600 underline" : "text-gray-600 hover:text-blue-600"
     }`;
 
   return (
-    <nav className="bg-white shadow-sm border-b border-gray-100">
-      <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-        <NavLink to="/" className="text-2xl font-bold text-orange-600">
-          🍳 RecipeBook
+    <nav className="bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center shadow-sm">
+      <NavLink to="/" className="text-xl font-bold text-blue-600">
+        📝 DevBlog
+      </NavLink>
+      <div className="flex gap-6 items-center">
+        <NavLink to="/" className={linkStyle}>
+          Home
         </NavLink>
-        <div className="flex gap-6">
-          <NavLink to="/" className={navLinkStyle}>
-            Home
+        <NavLink to="/create" className={linkStyle}>
+          Create Post
+        </NavLink>
+        {isAuthenticated ? (
+          <button
+            onClick={handleLogout}
+            className="bg-red-500 text-white text-sm px-3 py-1.5 rounded hover:bg-red-600 transition"
+          >
+            Logout
+          </button>
+        ) : (
+          <NavLink
+            to="/login"
+            className="bg-blue-600 text-white text-sm px-4 py-1.5 rounded hover:bg-blue-700 transition"
+          >
+            Login
           </NavLink>
-          <NavLink to="/recipes" className={navLinkStyle}>
-            All Recipes
-          </NavLink>
-          <NavLink to="/categories" className={navLinkStyle}>
-            Categories
-          </NavLink>
-        </div>
+        )}
       </div>
     </nav>
   );

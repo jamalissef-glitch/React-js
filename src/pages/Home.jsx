@@ -1,44 +1,75 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
-const Home = () => {
+const Home = ({ posts }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Parse query parameters (?search=term)
+  const queryParams = new URLSearchParams(location.search);
+  const searchTerm = queryParams.get("search") || "";
+
+  // Handle Search Input Change
+  const handleSearchChange = (e) => {
+    const value = e.target.value;
+    if (value) {
+      navigate(`/?search=${encodeURIComponent(value)}`);
+    } else {
+      navigate("/");
+    }
+  };
+
+  // Filter posts based on query parameter
+  const filteredPosts = posts.filter((post) =>
+    post.title.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
+
   return (
-    <div className="max-w-4xl mx-auto text-center py-12 px-4">
-      <h1 className="text-4xl font-extrabold text-gray-900 mb-4">
-        Welcome to RecipeBook
-      </h1>
-      <p className="text-lg text-gray-600 mb-10">
-        Discover delicious recipes, browse by cuisine, and master your kitchen
-        skills!
-      </p>
-
-      <div className="grid md:grid-cols-2 gap-6">
-        <Link
-          to="/recipes"
-          className="p-8 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition text-left group"
+    <div className="max-w-4xl mx-auto py-8 px-4">
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-3xl font-bold text-gray-800">Blog Posts</h1>
+        <button
+          onClick={() => navigate("/create")}
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition font-medium"
         >
-          <h2 className="text-2xl font-bold text-gray-800 group-hover:text-orange-600 mb-2">
-            📖 Browse All Recipes &rarr;
-          </h2>
-          <p className="text-gray-600">
-            Explore our complete collection of handpicked breakfast, lunch, and
-            dinner recipes.
-          </p>
-        </Link>
-
-        <Link
-          to="/categories"
-          className="p-8 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition text-left group"
-        >
-          <h2 className="text-2xl font-bold text-gray-800 group-hover:text-orange-600 mb-2">
-            🏷️ Explore Categories &rarr;
-          </h2>
-          <p className="text-gray-600">
-            Find recipes tailored to your favorite cuisines like Italian,
-            Mexican, Asian, and Desserts.
-          </p>
-        </Link>
+          + Create Post
+        </button>
       </div>
+
+      {/* Bonus Challenge: Search Bar */}
+      <div className="mb-6">
+        <input
+          type="text"
+          value={searchTerm}
+          onChange={handleSearchChange}
+          placeholder="Search posts by title..."
+          className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      {/* Posts List */}
+      {filteredPosts.length === 0 ? (
+        <p className="text-gray-500 italic">No posts found.</p>
+      ) : (
+        <div className="space-y-4">
+          {filteredPosts.map((post) => (
+            <div
+              key={post.id}
+              className="p-5 bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition"
+            >
+              <Link
+                to={`/posts/${post.id}`}
+                className="text-xl font-bold text-gray-800 hover:text-blue-600 transition"
+              >
+                {post.title}
+              </Link>
+              <p className="text-gray-600 text-sm mt-2 line-clamp-2">
+                {post.content}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
