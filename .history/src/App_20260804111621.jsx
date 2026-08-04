@@ -1,0 +1,20 @@
+import { useForm } from "react-hook-form";
+
+const studentRegistration = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+
+  const onSubmit = (data) => {
+    console.log("Form Submitted", data);
+    alert("Registration successfull!\n" + JSON.stringify(data, null, 2));
+  };
+
+  return (
+    <div className="max-w-md max-auto mt-10 p-6 bg-white rounded-lg shadow-md"></div>
+  );
+};
+
+export default studentRegistration;

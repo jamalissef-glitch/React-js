@@ -1,305 +1,192 @@
-import { useState } from "react";
+import React from "react";
+import { useForm } from "react-hook-form";
 
-function App() {
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    role: "",
-    experience: "",
-    skills: [],
-    agreeToTerms: false,
-    notifications: false,
-  });
+const StudentRegistration = () => {
+  const {
+    register,
+    handleSubmit,
+    reset, //
+    formState: { errors, isSubmitting },
+  } = useForm();
 
-  const [errors, setErrors] = useState({});
+  // Handle Form Submission
+  const onSubmit = async (data) => {
+    //  (simulating server request)
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
-  const roles = [
-    "Frontend Developer",
-    "Backend Developer",
-    "Full Stack Developer",
-    "UI/UX Designer",
-    "Product Manager",
-  ];
+    //  xogta (localStorage)
+    localStorage.setItem("registeredStudent", JSON.stringify(data));
 
-  const skillOptions = [
-    "React",
-    "JavaScript",
-    "TypeScript",
-    "Node.js",
-    "Python",
-    "Java",
-    "UI Design",
-    "API Development",
-  ];
+    console.log("Form Submitted", data);
+    alert("Registration successful!");
 
-  const validateField = (name, value) => {
-    let error = "";
-
-    if (name === "fullName") {
-      if (!value.trim()) {
-        error = "Full name is required";
-      } else if (!/^[a-zA-Z\s]{2,30}$/.test(value)) {
-        error = "Please enter a valid name (2-30 characters, letters only)";
-      }
-    }
-
-    if (name === "email") {
-      if (!value) {
-        error = "Email is required";
-      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-        error = "Please enter a valid email address";
-      }
-    }
-
-    if (name === "role") {
-      if (!value) {
-        error = "Please select a role";
-      }
-    }
-
-    if (name === "experience") {
-      if (!value) {
-        error = "Experience is required";
-      } else if (isNaN(value) || value < 0 || value > 50) {
-        error = "Please enter valid years of experience (0-50)";
-      }
-    }
-
-    if (name === "skills") {
-      if (!value || value.length === 0) {
-        error = "Please select at least one skill";
-      }
-    }
-
-    if (name === "agreeToTerms") {
-      if (!value) {
-        error = "You must agree to the terms";
-      }
-    }
-
-    return error;
-  };
-
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    const newValue = type === "checkbox" ? checked : value;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: newValue,
-    }));
-
-    // Show validation immediately when user types/changes value
-    const error = validateField(name, newValue);
-    setErrors((prev) => ({
-      ...prev,
-      [name]: error,
-    }));
-  };
-
-  const handleSkillChange = (skill) => {
-    const newSkills = formData.skills.includes(skill)
-      ? formData.skills.filter((s) => s !== skill)
-      : [...formData.skills, skill];
-
-    setFormData((prev) => ({
-      ...prev,
-      skills: newSkills,
-    }));
-
-    // Validate skills immediately
-    const error = validateField("skills", newSkills);
-    setErrors((prev) => ({
-      ...prev,
-      skills: error,
-    }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    // Validate all fields
-    const formErrors = {};
-    Object.keys(formData).forEach((key) => {
-      const error = validateField(key, formData[key]);
-      if (error) {
-        formErrors[key] = error;
-      }
-    });
-
-    if (Object.keys(formErrors).length === 0) {
-      console.log("Form submitted:", formData);
-      // Handle successful submission
-    } else {
-      setErrors(formErrors);
-    }
+    // (Reset form)
+    reset();
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md mx-auto bg-white rounded-xl shadow-lg p-8 ring-1 ring-zinc-900/5">
-        <h2 className="text-2xl font-semibold text-zinc-900 mb-8 text-center">
-          Developer Application Form
-        </h2>
+    <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
+      <h2 className="text-2xl font-semibold mb-6 text-gray-800">
+        Student Registration
+      </h2>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Full Name Input */}
-          <div>
-            <label className="block text-sm font-medium text-zinc-700">
-              Full Name
-            </label>
-            <input
-              type="text"
-              name="fullName"
-              value={formData.fullName}
-              onChange={handleChange}
-              className={`mt-1 block w-full rounded-lg border ${
-                errors.fullName
-                  ? "border-red-300 ring-red-500"
-                  : "border-zinc-300 ring-blue-500"
-              } px-3 py-2 text-sm focus:outline-none focus:ring-2`}
-            />
-            {errors.fullName && (
-              <p className="mt-2 text-sm text-red-600">{errors.fullName}</p>
-            )}
-          </div>
-
-          {/* Email Input */}
-          <div>
-            <label className="block text-sm font-medium text-zinc-700">
-              Email
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className={`mt-1 block w-full rounded-lg border ${
-                errors.email
-                  ? "border-red-300 ring-red-500"
-                  : "border-zinc-300 ring-blue-500"
-              } px-3 py-2 text-sm focus:outline-none focus:ring-2`}
-            />
-            {errors.email && (
-              <p className="mt-2 text-sm text-red-600">{errors.email}</p>
-            )}
-          </div>
-
-          {/* Role Select */}
-          <div>
-            <label className="block text-sm font-medium text-zinc-700">
-              Role
-            </label>
-            <select
-              name="role"
-              value={formData.role}
-              onChange={handleChange}
-              className={`mt-1 block w-full rounded-lg border ${
-                errors.role
-                  ? "border-red-300 ring-red-500"
-                  : "border-zinc-300 ring-blue-500"
-              } px-3 py-2 text-sm focus:outline-none focus:ring-2`}
-            >
-              <option value="">Select a role</option>
-              {roles.map((role) => (
-                <option key={role} value={role}>
-                  {role}
-                </option>
-              ))}
-            </select>
-            {errors.role && (
-              <p className="mt-2 text-sm text-red-600">{errors.role}</p>
-            )}
-          </div>
-
-          {/* Experience Input */}
-          <div>
-            <label className="block text-sm font-medium text-zinc-700">
-              Years of Experience
-            </label>
-            <input
-              type="number"
-              name="experience"
-              value={formData.experience}
-              onChange={handleChange}
-              min="0"
-              max="50"
-              className={`mt-1 block w-full rounded-lg border ${
-                errors.experience
-                  ? "border-red-300 ring-red-500"
-                  : "border-zinc-300 ring-blue-500"
-              } px-3 py-2 text-sm focus:outline-none focus:ring-2`}
-            />
-            {errors.experience && (
-              <p className="mt-2 text-sm text-red-600">{errors.experience}</p>
-            )}
-          </div>
-
-          {/* Skills Checkboxes */}
-          <div>
-            <label className="block text-sm font-medium text-zinc-700 mb-2">
-              Skills
-            </label>
-            <div className="grid grid-cols-2 gap-4">
-              {skillOptions.map((skill) => (
-                <label key={skill} className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={formData.skills.includes(skill)}
-                    onChange={() => handleSkillChange(skill)}
-                    className="h-4 w-4 rounded border-zinc-300 text-blue-600 focus:ring-blue-500"
-                  />
-                  <span className="text-sm text-zinc-600">{skill}</span>
-                </label>
-              ))}
-            </div>
-            {errors.skills && (
-              <p className="mt-2 text-sm text-red-600">{errors.skills}</p>
-            )}
-          </div>
-
-          {/* Terms Checkbox */}
-          <div className="flex items-center space-x-2">
-            <input
-              type="checkbox"
-              name="agreeToTerms"
-              checked={formData.agreeToTerms}
-              onChange={handleChange}
-              className="h-4 w-4 rounded border-zinc-300 text-blue-600 focus:ring-blue-500"
-            />
-            <label className="text-sm text-zinc-700">
-              I agree to the terms and conditions
-            </label>
-          </div>
-          {errors.agreeToTerms && (
-            <p className="mt-2 text-sm text-red-600">{errors.agreeToTerms}</p>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        {/* Student Name */}
+        <div>
+          <label className="block text-sm font-medium mb-1 text-gray-700">
+            Student Name
+          </label>
+          <input
+            {...register("studentName", {
+              required: "Name is required",
+              minLength: {
+                value: 4,
+                message: "Name must be at least 4 characters",
+              },
+            })}
+            className={`w-full p-2 border rounded focus:outline-none focus:ring-2 ${
+              errors.studentName
+                ? "border-red-500 focus:ring-red-200 bg-red-50"
+                : "border-gray-300 focus:ring-blue-200"
+            }`}
+            placeholder="Enter full name"
+          />
+          {errors.studentName && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.studentName.message}
+            </p>
           )}
+        </div>
 
-          {/* Notifications Checkbox */}
-          <div className="flex items-center space-x-2">
-            <input
-              type="checkbox"
-              name="notifications"
-              checked={formData.notifications}
-              onChange={handleChange}
-              className="h-4 w-4 rounded border-zinc-300 text-blue-600 focus:ring-blue-500"
-            />
-            <label className="text-sm text-zinc-700">
-              Receive notifications about new opportunities
+        {/* Email */}
+        <div>
+          <label className="block text-sm font-medium mb-1 text-gray-700">
+            Email
+          </label>
+          <input
+            {...register("email", {
+              required: "Email is required",
+              pattern: {
+                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                message: "Invalid email format",
+              },
+            })}
+            className={`w-full p-2 border rounded focus:outline-none focus:ring-2 ${
+              errors.email
+                ? "border-red-500 focus:ring-red-200 bg-red-50"
+                : "border-gray-300 focus:ring-blue-200"
+            }`}
+            placeholder="example@domain.com"
+          />
+          {errors.email && (
+            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+          )}
+        </div>
+
+        {/* Grade Level */}
+        <div>
+          <label className="block text-sm font-medium mb-1 text-gray-700">
+            Grade Level
+          </label>
+          <select
+            {...register("gradeLevel", {
+              required: "Please select a grade",
+            })}
+            className={`w-full p-2 border rounded focus:outline-none focus:ring-2 ${
+              errors.gradeLevel
+                ? "border-red-500 focus:ring-red-200 bg-red-50"
+                : "border-gray-300 focus:ring-blue-200"
+            }`}
+          >
+            <option value="">Select Grade</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+          </select>
+          {errors.gradeLevel && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.gradeLevel.message}
+            </p>
+          )}
+        </div>
+
+        {/* Subjects Interest */}
+        <div>
+          <label className="block text-sm font-medium mb-2 text-gray-700">
+            Subjects Interest
+          </label>
+          <div
+            className={`space-y-2 p-3 border rounded ${
+              errors.subjects ? "border-red-500 bg-red-50" : "border-gray-200"
+            }`}
+          >
+            <label className="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                {...register("subjects", {
+                  required: "Select at least one subject",
+                })}
+                value="math"
+                className="mr-2"
+              />
+              Mathematics
+            </label>
+            <label className="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                {...register("subjects")}
+                value="science"
+                className="mr-2"
+              />
+              Science
+            </label>
+            <label className="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                {...register("subjects")}
+                value="english"
+                className="mr-2"
+              />
+              English
+            </label>
+            <label className="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                {...register("subjects")}
+                value="islamic"
+                className="mr-2"
+              />
+              Islamic
+            </label>
+            <label className="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                {...register("subjects")}
+                value="arabic"
+                className="mr-2"
+              />
+              Arabic
             </label>
           </div>
+          {errors.subjects && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.subjects.message}
+            </p>
+          )}
+        </div>
 
-          {/* Submit Button */}
-          <button
-            type="submit"
-            className="w-full rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
-          >
-            Submit Application
-          </button>
-        </form>
-      </div>
+        {/* Submit Button */}
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 disabled:bg-green-300 font-medium transition duration-200"
+        >
+          {isSubmitting ? "Registering..." : "Register"}
+        </button>
+      </form>
     </div>
   );
-}
+};
 
-export default App;
+export default StudentRegistration;
